@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Para Lavii</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#06080d;color:#f8fafc;font-family:system-ui,-apple-system,sans-serif;overflow-x:hidden;overflow-y:auto;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:100dvh;width:100vw;padding:16px 6px 24px}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.wrap{position:relative;z-index:2;margin-top:36vh;width:97%;max-width:600px;opacity:0;transform:translateY(15px);animation:in 1.4s ease-out .5s forwards}
+.cat{position:absolute;top:-69px;right:14px;z-index:3;font-family:monospace;font-size:17px;line-height:1.15;color:#f8fafc;background:rgba(15,18,28,.92);border:1px solid rgba(251,113,133,.35);border-bottom:none;border-radius:14px 14px 0 0;padding:8px 16px 5px;text-align:center;transform-origin:bottom center;animation:tilt 2.6s infinite ease-in-out}
+.q{color:#fde047;font-weight:700;font-size:20px;display:inline-block;animation:bq 1.3s infinite ease-in-out}
+.card{background:rgba(15,18,28,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(251,113,133,.25);border-radius:16px;padding:18px 14px;width:100%;text-align:left;box-shadow:0 12px 35px rgba(0,0,0,.75),0 0 25px rgba(244,63,94,.14)}
+.top-tag{font-size:.82rem;color:#fda4af;font-weight:500;letter-spacing:.3px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(251,113,133,.18)}
+.card p{font-size:.92rem;line-height:1.5;color:#e2e8f0;margin-bottom:10px}
+.promise{font-size:.88rem;color:#cbd5e1;font-style:italic;text-align:center;margin-top:12px;margin-bottom:4px}
+.hi{color:#fb7185;font-weight:600}
+.ht{display:inline-block;color:#fb7185;font-size:1.05rem;margin-left:3px;animation:pl 1.4s infinite ease-in-out}
+.btns{display:flex;gap:12px;justify-content:center;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)}
+button{border:none;border-radius:12px;padding:11px 22px;font-size:.95rem;font-weight:600;cursor:pointer;transition:transform .15s,box-shadow .15s}
+#yes{background:linear-gradient(135deg,#fb7185,#e11d48);color:#fff;box-shadow:0 4px 15px rgba(244,63,94,.4)}
+#yes:active{transform:scale(.95)}
+#no{background:rgba(15,18,28,.95);color:#cbd5e1;border:1px solid rgba(255,255,255,.22);z-index:999;transition:left .18s ease,top .18s ease}
+#msg{display:none;text-align:center;margin-top:14px;padding:10px;border-radius:12px;background:rgba(251,113,133,.15);border:1px solid rgba(251,113,133,.35);color:#ffe4e6;font-weight:600;font-size:.93rem;animation:in .5s ease forwards}
+@keyframes in{to{opacity:1;transform:translateY(0)}}
+@keyframes pl{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+@keyframes tilt{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg)}75%{transform:rotate(4deg)}}
+@keyframes bq{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="wrap">
+  <div class="cat">&nbsp;/&#92;_/&#92;&nbsp;<span class="q">?</span><br>(&nbsp;&bull;.&bull;&nbsp;)<br>/&nbsp;&gt;&#127829;</div>
+  <div class="card">
+    <div class="top-tag">&#10024; Um convite especial para algu&eacute;m especial...</div>
+    <p>Oioi <span class="hi">Lavii</span>, estou curtindo muito conversar com voc&ecirc;. Nesse pouco tempo, eu j&aacute; consegui perceber o qu&atilde;o esfor&ccedil;ada e inteligente voc&ecirc; &eacute;, e dedicada &agrave;s tarefas da igreja tamb&eacute;m &mdash; n&atilde;o &eacute; qualquer um que conseguiria fazer o que voc&ecirc; faz!</p>
+    <p>Voc&ecirc; &eacute; linda, esses seus olhinhos e seu rostinho me deixam hipnotizado toda vez kkkk</p>
+    <p style="color:#fff">Enfim, eu queria te conhecer melhor e conversar um pouco, mas eu estava esperando a faculdade dar um descanso para a nossa cabe&ccedil;a haha. <span class="hi">Aceita sair comigo</span>? A&iacute; em Maraca&iacute; mesmo, sem precisar ir longe e tals, uma coisa bem tranquila, comer uma pizza talvez... kkkk <span class="ht">&#9829;</span></p>
+    <div class="promise">Prometo que a pizza vai ser boa e a conversa melhor ainda.</div>
+    <div class="btns" id="box">
+      <button id="yes">Sim, bora! &#127829;</button>
+      <button id="no">N&atilde;o &#128584;</button>
+    </div>
+    <div id="msg">Sabia! Abrindo o WhatsApp pra gente combinar... &#127829;&#9829;</div>
+  </div>
+</div>
+<script>
+const tel = "5518997330282";
+
+const c=document.getElementById('c'),x=c.getContext('2d');
+let w,h,pts=[],st=[],fh=[],burst=[],t=0;
+const ch=['*','+','\u2022','0','1','\u2726','\u00b7'],cl=['#fb7185','#f43f5e','#fda4af','#e11d48'];
+function rz(){
+  w=c.width=innerWidth;h=c.height=innerHeight;pts=[];st=[];fh=[];
+  for(let i=0;i<w*.22;i++)st.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.4+.4,p:Math.random()*6.28,s:.015+Math.random()*.025,c:Math.random()>.8?'253,164,175':'226,232,240'});
+  for(let i=0;i<18;i++)fh.push({x:Math.random()*w,y:Math.random()*h,z:Math.random()*8+8,vy:Math.random()*.35+.15,vs:Math.random()*.02+.01,vo:Math.random()*6.28,o:Math.random()*.25+.08,ch:Math.random()>.4?'\u2665':'\u2726'});
+  const ms=Math.min(w,h*.46)/42;
+  for(let l=1;l<=10;l++){
+    const ls=(l/10)*ms,n=l*13;
+    for(let i=0;i<n;i++){
+      const a=(i/n)*6.28+(Math.random()-.5)*.1;
+      pts.push({ch:ch[Math.floor(Math.random()*ch.length)],c:Math.random()>.9?'#e879f9':cl[Math.floor(Math.random()*4)],z:l>=9?11:9,p:Math.random()*6.28,s:.03+Math.random()*.04,ox:16*Math.pow(Math.sin(a),3)*ls,oy:-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))*ls});
+    }
+  }
+}
+function spawn(px,py,qtd){
+  for(let i=0;i<qtd;i++){
+    const ang=Math.random()*6.28,spd=Math.random()*3.5+1;
+    burst.push({x:px,y:py,vx:Math.cos(ang)*spd,vy:Math.sin(ang)*spd-1.5,life:1,z:Math.random()*10+12,ch:Math.random()>.3?'\u2665':'\u2726',c:cl[Math.floor(Math.random()*4)]});
+  }
+}
+addEventListener('pointerdown',e=>spawn(e.clientX,e.clientY,8));
+addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')spawn(e.clientX,e.clientY,2)});
+
+const no=document.getElementById('no'),yes=document.getElementById('yes');
+let solto=false;
+function fugir(e){
+  e.preventDefault();
+  const rect=no.getBoundingClientRect();
+  if(!solto){
+    solto=true;
+    no.style.left=rect.left+'px';
+    no.style.top=rect.top+'px';
+    no.style.position='fixed';
+    document.body.appendChild(no);
+  }
+  const vw=document.documentElement.clientWidth;
+  const vh=document.documentElement.clientHeight;
+  const maxX=Math.max(20,vw-rect.width-20);
+  const maxY=Math.max(20,vh-rect.height-20);
+  requestAnimationFrame(()=>{
+    no.style.left=(20+Math.random()*(maxX-20))+'px';
+    no.style.top=(20+Math.random()*(maxY-20))+'px';
+  });
+}
+no.addEventListener('pointerdown',fugir);
+no.addEventListener('mouseover',fugir);
+
+yes.addEventListener('click',()=>{
+  document.getElementById('box').style.display='none';
+  document.getElementById('msg').style.display='block';
+  no.style.display='none';
+  for(let i=0;i<70;i++)setTimeout(()=>spawn(Math.random()*w,h*.3+Math.random()*h*.4,5),i*25);
+  const texto=encodeURIComponent("Oi! Eu aceito sair com você! Só marcar o dia! 🍕♥");
+  setTimeout(()=>{window.location.href=`https://wa.me{tel}?text=${texto}`;},1800);
+});
+
+function loop(){
+  t+=.04;x.fillStyle='#06080d';x.fillRect(0,0,w,h);
+  const g=x.createRadialGradient(w/2,h*.18,10,w/2,h*.24,w*.75);
+  g.addColorStop(0,'rgba(244,63,94,.14)');g.addColorStop(.5,'rgba(139,92,246,.06)');g.addColorStop(1,'rgba(6,8,13,0)');
+  x.fillStyle=g;x.fillRect(0,0,w,h);
+  st.forEach(s=>{s.p+=s.s;x.fillStyle=`rgba(${s.c},${Math.max(.1,.25+Math.sin(s.p)*.4)})`;x.beginPath();x.arc(s.x,s.y,s.r,0,6.28);x.fill()});
+  x.textAlign='center';x.textBaseline='middle';
+  fh.forEach(f=>{f.y-=f.vy;f.vo+=f.vs;if(f.y<-20){f.y=h+20;f.x=Math.random()*w}x.font=f.z+'px sans-serif';x.fillStyle=`rgba(251,113,133,${f.o})`;x.fillText(f.ch,f.x+Math.sin(f.vo)*12,f.y)});
+  const b=1+Math.sin(t*2)*.035,cx=w/2,cy=h*.17;
+  pts.forEach(p=>{p.p+=p.s;x.globalAlpha=Math.max(.2,.45+Math.sin(p.p)*.55);x.font=p.z+'px monospace';x.fillStyle=p.c;x.fillText(p.ch,cx+p.ox*b,cy+p.oy*b)});
+  for(let i=burst.length-1;i>=0;i--){
+    const p=burst[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.06;p.life-=.022;
+    if(p.life<=0){burst.splice(i,1);continue}
+    x.globalAlpha=p.life;x.font=p.z+'px sans-serif';x.fillStyle=p.c;x.fillText(p.ch,p.x,p.y);
+  }
+  x.globalAlpha=1;requestAnimationFrame(loop);
+}
+addEventListener('resize',rz);rz();loop();
+</script>
+</body>
+</html>
