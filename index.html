@@ -46,7 +46,7 @@ button,.wa-btn{border:none;border-radius:12px;padding:11px 22px;font-size:.95rem
     </div>
     <div id="msg">
       <div>Sabia! Combinado ent&atilde;o &#127829;&#9829;</div>
-      <a class="wa-btn" href="https://whatsapp.com" target="_blank" rel="noopener">Confirmar no WhatsApp &#128172;</a>
+      <a class="wa-btn" id="waLink" href="whatsapp://send?phone=5518997330282&text=Oi!%20Eu%20aceito%20sair%20com%20voc%C3%AA!%20S%C3%B3%20marcar%20o%20dia!%20%F0%9F%8D%95%E2%99%A5">Confirmar no WhatsApp &#128172;</a>
     </div>
   </div>
 </div>
@@ -105,6 +105,14 @@ yes.addEventListener('click',()=>{
   document.getElementById('msg').style.display='block';
   no.style.display='none';
   for(let i=0;i<70;i++)setTimeout(()=>spawn(Math.random()*w,h*.3+Math.random()*h*.4,5),i*25);
+});
+
+document.getElementById('waLink').addEventListener('click',function(){
+  setTimeout(()=>{
+    if(!document.hidden){
+      window.location.href="https://wa.me";
+    }
+  },800);
 });
 
 function loop(){
