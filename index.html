@@ -33,20 +33,20 @@ button,.wa-btn{border:none;border-radius:12px;padding:11px 22px;font-size:.95rem
 <body>
 <canvas id="c"></canvas>
 <div class="wrap">
-  <div class="cat">&nbsp;/&#92;_/&#92;&nbsp;<span class="q">?</span><br>(&nbsp;&bull;.&bull;&nbsp;)<br>/&nbsp;&gt;&#127829;</div>
+  <div class="cat">&nbsp;/\_/\&nbsp;<span class="q">?</span><br>(&nbsp;&bull;.&bull;&nbsp;)<br>/&nbsp;&gt;🍕</div>
   <div class="card">
-    <div class="top-tag">&#10024; Um convite especial para algu&eacute;m especial...</div>
+    <div class="top-tag">✨ Um convite especial para algu&eacute;m especial...</div>
     <p>Oioi <span class="hi">Lavii</span>, estou curtindo muito conversar com voc&ecirc;. Nesse pouco tempo, eu j&aacute; consegui perceber o qu&atilde;o esfor&ccedil;ada e inteligente voc&ecirc; &eacute;, e dedicada &agrave;s tarefas da igreja tamb&eacute;m &mdash; n&atilde;o &eacute; qualquer um que conseguiria fazer o que voc&ecirc; faz!</p>
     <p>Voc&ecirc; &eacute; linda, esses seus olhinhos e seu rostinho me deixam hipnotizado toda vez kkkk</p>
-    <p style="color:#fff">Enfim, eu queria te conhecer melhor e conversar um pouco, mas eu estava esperando a faculdade dar um descanso para a nossa cabe&ccedil;a haha. <span class="hi">Aceita sair comigo</span>? A&iacute; em Maraca&iacute; mesmo, sem precisar ir longe e tals, uma coisa bem tranquila, comer uma pizza talvez... kkkk <span class="ht">&#9829;</span></p>
+    <p style="color:#fff">Enfim, eu queria te conhecer melhor e conversar um pouco, mas eu estava esperando a faculdade dar um descanso para a nossa cabe&ccedil;a haha. <span class="hi">Aceita sair comigo</span>? A&iacute; em Maraca&iacute; mesmo, sem precisar ir longe e tals, uma coisa bem tranquila, comer uma pizza talvez... kkkk <span class="ht">♥</span></p>
     <div class="promise">Prometo que a pizza vai ser boa e a conversa melhor ainda.</div>
     <div class="btns" id="box">
-      <button id="yes">Sim, bora! &#127829;</button>
-      <button id="no">N&atilde;o &#128584;</button>
+      <button id="yes">Sim, bora! 🍕</button>
+      <button id="no">N&atilde;o 🙈</button>
     </div>
     <div id="msg">
-      <div>Sabia! Combinado ent&atilde;o &#127829;&#9829;</div>
-      <a class="wa-btn" id="waLink" href="whatsapp://send?phone=5518997330282&text=Oi!%20Eu%20aceito%20sair%20com%20voc%C3%AA!%20S%C3%B3%20marcar%20o%20dia!%20%F0%9F%8D%95%E2%99%A5">Confirmar no WhatsApp &#128172;</a>
+      <div>Sabia! Combinado ent&atilde;o 🍕♥</div>
+      <a class="wa-btn" href="https://wa.me">Confirmar no WhatsApp 💬</a>
     </div>
   </div>
 </div>
@@ -105,14 +105,6 @@ yes.addEventListener('click',()=>{
   document.getElementById('msg').style.display='block';
   no.style.display='none';
   for(let i=0;i<70;i++)setTimeout(()=>spawn(Math.random()*w,h*.3+Math.random()*h*.4,5),i*25);
-});
-
-document.getElementById('waLink').addEventListener('click',function(){
-  setTimeout(()=>{
-    if(!document.hidden){
-      window.location.href="https://wa.me";
-    }
-  },800);
 });
 
 function loop(){
